@@ -88,8 +88,8 @@ private struct QueueRow: View {
                     Text(r.activity).font(.subheadline.bold())
                     if let c = r.caption { Text(c).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
                 }
-                if let n = library.queue?.queued, n > 0 {
-                    Text(n == 1 ? "1 Song wartet" : "\(n) Songs warten").font(.caption).foregroundStyle(.secondary)
+                if let waiting = library.queue?.waiting {
+                    Text(waiting).font(.caption).foregroundStyle(.secondary)
                 }
             }
         }

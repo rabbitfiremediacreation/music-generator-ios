@@ -69,6 +69,15 @@ struct QueueState: Codable {
     }
     var running: [Running]
     var queued: Int
+
+    /// Waiting hint for the queue row; `queued` counts every job kind, so the text does not call them songs.
+    var waiting: String? {
+        switch queued {
+        case ..<1: return nil
+        case 1: return "1 Auftrag wartet"
+        default: return "\(queued) Aufträge warten"
+        }
+    }
 }
 
 /// Auftrag für `POST /api/generate`, Feldnamen wie im Formular der Web-App.
