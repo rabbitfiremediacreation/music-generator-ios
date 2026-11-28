@@ -85,7 +85,7 @@ private struct QueueRow: View {
             ProgressView().tint(Theme.gold)
             VStack(alignment: .leading) {
                 if let r = library.queue?.running.first {
-                    Text("Wird erzeugt: \(r.message ?? "")").font(.subheadline.bold())
+                    Text(r.activity).font(.subheadline.bold())
                     if let c = r.caption { Text(c).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
                 }
                 if let n = library.queue?.queued, n > 0 {

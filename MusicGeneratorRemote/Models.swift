@@ -51,7 +51,22 @@ struct FolderList: Codable {
 }
 
 struct QueueState: Codable {
-    struct Running: Codable { let id: String; let message: String?; let caption: String? }
+    struct Running: Codable {
+        let id: String
+        let message: String?
+        let caption: String?
+        /// Job kind from the desktop app (`song`, `separation`, `export`); older versions omit it and keep the song text.
+        let kind: String?
+
+        /// Status line for the queue row, so a track separation or export is not shown as song generation.
+        var activity: String {
+            switch kind {
+            case "separation": return "Spuren werden getrennt"
+            case "export": return "Mix wird exportiert"
+            default: return "Wird erzeugt: \(message ?? "")"
+            }
+        }
+    }
     var running: [Running]
     var queued: Int
 }
